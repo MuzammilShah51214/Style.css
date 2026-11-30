@@ -113,15 +113,9 @@
     { title: "Ijazat", year: "2022", type: "stream", streamUrl: "https://d1jfc1x2reg057.cloudfront.net/titan/_definst_/vidly_vod/content/smil:video/movies/ijazat-2022/movie/Ijazat.smil/index.m3u8", poster: "https://static.vidly.tv/image/movies/ijazat-2022/movie/Ijazat_1280x720.webp", alt: "Ijazat" },
     { title: "Bas Ek Pal", year: "2022", type: "stream", streamUrl: "https://d1jfc1x2reg057.cloudfront.net/titan/_definst_/vidly_vod/content/smil:video/movies/bas_ek_pal-2022/movie/Bas_Ek_Pal.smil/index.m3u8", poster: "https://static.vidly.tv/image/movies/bas_ek_pal-2022/movie/Bas_Ek_Pal_1280x720.webp", alt: "Bas Ek Pal" },
     { title: "Inteqam", year: "2023", type: "stream", streamUrl: "https://d1jfc1x2reg057.cloudfront.net/titan/_definst_/vidly_vod/content/smil:video/movies/inteqam-2023/movie/Inteqam.smil/index.m3u8", poster: "https://static.vidly.tv/image/movies/inteqam-2023/movie/Inteqam_1280x720.webp", alt: "Inteqam" },
-    { title: "Raqs", year: "2023", type: "stream", streamUrl: "https://d1jfc1x2reg057.cloudfront.net/titan/_definst_/vidly_vod/content/smil:video/movies/raqs-2023/movie/Raqs.smil/index.m3u8", poster: "https://static.vidly.tv/image/movies/raqs-2023/movie/Raqs_1280x720.webp", alt: "Raqs" },
-    { title: "Ek Dil Hai", year: "2023", type: "stream", streamUrl: "https://d1jfc1x2reg057.cloudfront.net/titan/_definst_/vidly_vod/content/smil:video/movies/ek_dil_hai-2023/movie/Ek_Dil_Hai.smil/index.m3u8", poster: "https://static.vidly.tv/image/movies/ek_dil_hai-2023/movie/Ek_Dil_Hai_1280x720.webp", alt: "Ek Dil Hai" },
-    { title: "Nadaniyaan", year: "2023", type: "stream", streamUrl: "https://d1jfc1x2reg057.cloudfront.net/titan/_definst_/vidly_vod/content/smil:video/movies/nadaniyaan-2023/movie/Nadaniyaan.smil/index.m3u8", poster: "https://static.vidly.tv/image/movies/nadaniyaan-2023/movie/Nadaniyaan_1280x720.webp", alt: "Nadaniyaan" },
-    { title: "Tera Pyaar Hai Kaisa", year: "2023", type: "stream", streamUrl: "https://d1jfc1x2reg057.cloudfront.net/titan/_definst_/vidly_vod/content/smil:video/movies/tera_pyaar_hai_kaisa-2023/movie/Tera_Pyaar_Hai_Kaisa.smil/index.m3u8", poster: "https://static.vidly.tv/image/movies/tera_pyaar_hai_kaisa-2023/movie/Tera_Pyaar_Hai_Kaisa_1280x720.webp", alt: "Tera Pyaar Hai Kaisa" },
-    { title: "Tum Mile", year: "2023", type: "stream", streamUrl: "https://d1jfc1x2reg057.cloudfront.net/titan/_definst_/vidly_vod/content/smil:video/movies/tum_mile-2023/movie/Tum_Mile.smil/index.m3u8", poster: "https://static.vidly.tv/image/movies/tum_mile-2023/movie/Tum_Mile_1280x720.webp", alt: "Tum Mile" },
-    { title: "Jinnah (Urdu)", year: "1998", type: "stream", streamUrl: "https://d1jfc1x2reg057.cloudfront.net/titan/_definst_/vidly_vod/content/smil:video/movies/jinnah-1998/movie/Jinnah_Export_Urdu.smil/index.m3u8", poster: "https://static.vidly.tv/image/pakistani/jinnah/movie/jinnah_urdu_1_1280x720.webp", alt: "Jinnah (Urdu)" }
+    { title: "Raqs", year: "2023", type: "stream", streamUrl: "https://d1jfc1x2reg057.cloudfront.net/titan/_definst_/vidly_vod/content/smil:video/movies/raqs-2023/movie/Raqs.smil/index.m3u8", poster: "https://static.vidly.tv/image/movies/raqs-2023/movie/Raqs_1280x720.webp", alt: "Raqs" }
   ];
 
-  
   window.renderProtectedMovies = function () {
     const grid = document.getElementById("movieGrid");
     const countEl = document.getElementById("movie-count");
@@ -143,8 +137,14 @@
       card.dataset.fav = "false";
 
       card.addEventListener("click", function () {
-        if (typeof loadPlayer === "function") {
-          loadPlayer(movie.streamUrl, movie.title);
+        if (movie.type === "youtube" && movie.videoId) {
+          if (typeof loadYouTubeFixed === "function") {
+            loadYouTubeFixed(movie.videoId, movie.title);
+          }
+        } else if (movie.streamUrl) {
+          if (typeof loadPlayer === "function") {
+            loadPlayer(movie.streamUrl, movie.title);
+          }
         }
       });
 
